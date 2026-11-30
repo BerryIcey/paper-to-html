@@ -1,6 +1,6 @@
 # 实际制作的用量记录 / Measured creation runs
 
-记录两次论文共读网页制作的实际耗时、模型与token用量；每次均使用对应制作完成快照。
+记录三次论文共读网页制作的实际耗时、模型与 token 用量。每次均使用对应的制作完成快照。
 
 ## 2026-10-29 · eCHROMA / paper-to-html-v2.4
 
@@ -99,3 +99,43 @@ On **2026-11-08**, the **13-page NFE2 redox/AML paper** by Staehle et al. (DOI: 
 The creation snapshot recorded **11,606,111 input tokens**, including **11,373,952 cached input tokens**; uncached input was **232,159**. Output was **97,392 tokens**, including **20,748 reasoning output tokens**. Total: **11,703,503 tokens**. Cache-write input was zero. Cached input and reasoning output are subsets, not additional totals.
 
 The guide contains **42 core text paragraphs with full translations, seven main figures with all 50 lettered panels, 57 original-image views, 24 concept cards, author discussion and a full argument map**, plus offline reading and a local notes service. Edge checked all 57 figure views at each of three simulated desktop, phone and tablet sizes (**171 panel checks**) and **11 interaction checks**, including persistent highlights, lookup return, image preview and isolated note operations. Local service recovery was checked. Physical touch devices, an actual computer/Codex restart, native browser zoom at 200%, reader comprehension and a full accessibility audit were not tested. Original omics and prognostic models were not recomputed. No subagents were used.
+
+## 2026-11-30 · AML 确诊前的克隆演化 / paper-to-html-v2.6
+
+### 任务与环境
+
+| 项目 | 实际记录 |
+|---|---|
+| 论文 | Watson 等，*Evolutionary dynamics in the years preceding acute myeloid leukaemia* |
+| DOI | [10.1038/s41586-026-11269-x](https://doi.org/10.1038/s41586-026-11269-x) |
+| 输入 | 用户提供的 33 页论文 PDF，含主文、方法和扩展数据 |
+| Skill | paper-to-html-v2.6 |
+| 模型 | `gpt-6.2-sol` |
+| 推理强度 | `high`（高，会话日志的 effort 字段） |
+| 运行环境 | Windows / Codex Desktop，日志记录 CLI 版本 0.171.0-alpha.13.2 |
+| 制作起点 | 2026-11-30 09:08:23.851 北京时间 |
+| 制作完成快照 | 2026-11-30 09:28:43.263 北京时间 |
+| 制作耗时 | 约 20 分 19 秒，含原文核对、翻译、带读、装配与验收 |
+| 交付范围 | 主文中英对照、5 张主图和 29 个可切换小图、4 组核心方法、15 张知识卡、全文论证链及本地随手记 |
+| 检查范围 | Edge 两种桌面窗口条件下逐一检查 34 个整图及小图入口。验证了原图预览、术语查阅返回、标黄、隔离队列笔记保存和服务自动恢复。 |
+| 协作范围 | 未使用子代理 |
+
+### 网页制作的 token 统计
+
+| 字段 | Tokens | 口径 |
+|---|---:|---|
+| 输入合计 `input_tokens` | 6,914,722 | 已包含缓存输入 |
+| 其中缓存输入 `cached_input_tokens` | 6,741,504 | 输入的子集 |
+| 非缓存输入 | 173,218 | 输入合计减去缓存输入 |
+| 输出 `output_tokens` | 53,152 | 已包含推理输出 |
+| 其中推理输出 `reasoning_output_tokens` | 5,614 | 输出的子集 |
+| 缓存写入 `cache_write_input_tokens` | 0 | 日志记录值 |
+| **总计 `total_tokens`** | **6,967,874** | **输入合计 + 输出** |
+
+统计截至网页发布与本地服务验收完成。用量来自 Codex 会话 `event_msg/token_count → info.total_token_usage` 的 2026-11-30T01:28:43.263Z 快照。模型与推理强度来自同一回合的会话配置。
+
+### English
+
+On **2026-11-30**, the supplied **33-page PDF** by Watson et al. was turned into a Chinese guided reader using **paper-to-html-v2.6**, **`gpt-6.2-sol`**, and **`high`** reasoning effort. The run took about **20 minutes 19 seconds** through publication to the local reader and service verification. It covered the main text, five main figures with all 29 lettered panels, four core methods sections, 15 concept cards, an argument map, and local reading notes.
+
+The creation snapshot recorded **6,914,722 input tokens**, including **6,741,504 cached** and **173,218 uncached** input tokens, plus **53,152 output tokens**, including **5,614 reasoning tokens**. The total was **6,967,874 tokens**. Edge checks covered all 34 figure views at two desktop window sizes, and the local notes and service recovery checks passed.

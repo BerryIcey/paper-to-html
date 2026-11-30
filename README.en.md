@@ -130,8 +130,9 @@ Start the paper's local service and open the delivered reading address in a desk
 |---|---|---|---|---:|---:|
 | 2026-10-29 | eCHROMA / v2.4 | gpt-6.1-sol / low | About 19 min 29 sec | 5,858,896 | 5,668,096 |
 | 2026-11-08 | NFE2 redox / v2.5 | gpt-6.1-sol / high | About 41 min 44 sec | 11,703,503 | 11,373,952 |
+| 2026-11-30 | Clonal evolution before AML / v2.6 | gpt-6.2-sol / high | About 20 min 19 sec | 6,967,874 | 6,741,504 |
 
-These are two measured creation runs, including repeated context across calls, rather than a fixed per-paper cost or an API bill. [Full records and counting scope](docs/usage-observation.md).
+These are three measured creation runs, including repeated context across calls, rather than a fixed per-paper cost or an API bill. [Full records and counting scope](docs/usage-observation.md).
 
 </details>
 
