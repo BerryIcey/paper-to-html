@@ -5,13 +5,13 @@
 # paper-to-html
 
 供 Agent使用的生物领域相关论文带读 Skill。<br>
-为需要反复精读论文的读者，把 AI 的逐图讲解、概念解释和全文梳理留在论文旁。
+把逐图讲解、术语解释和研究流程留在论文旁，便于精读和组会汇报。
 
-![把论文 PDF 发给 Agent，例如 Codex。Agent 调用 paper-to-html，生成包含读图与统计、概念与方法和全文论证链的共读网页。](docs/images/overview-flow-zh.svg)
+![把论文 PDF 发给 Agent，例如 Codex，生成包含读图、知识卡和研究流程的共读网页。](docs/images/overview-flow-zh.svg)
 
 [![在线预览真实论文](docs/images/live-preview-zh.svg)](https://berryicey.github.io/paper-to-html/)
 
-**[下载 v2.6](https://github.com/BerryIcey/paper-to-html/releases/download/v2.6/paper-to-html-v2.6.zip)　·　[开始使用](#三步开始)　·　[更新说明](docs/latest-changes.md)**
+**[下载 v2.7](https://github.com/BerryIcey/paper-to-html/releases/download/v2.7/paper-to-html-v2.7.zip)　·　[开始使用](#三步开始)　·　[更新说明](docs/latest-changes.md)**
 
 </div>
 
@@ -20,16 +20,16 @@
 在终端执行：
 
 ```bash
-npx -y skills add BerryIcey/paper-to-html --skill paper-to-html-v2.6 -a codex -g -y
+npx -y skills add BerryIcey/paper-to-html --skill paper-to-html-v2.7 -a codex -g -y
 ```
 
-使用 `$paper-to-html-v2.6` 调用。
+使用 `$paper-to-html-v2.7` 调用。
 
-[![真实论文共读：切换小图时原图与译读同步更新](docs/images/live-figure-panels.webp)](https://berryicey.github.io/paper-to-html/)
+[![真实论文共读：切换小图时原图与译读同步更新](docs/images/v27-figure-panels.webp)](https://berryicey.github.io/paper-to-html/)
 
-案例：Mulet-Lazaro 等（2024）的中文共读网页。[来源与许可](THIRD_PARTY_NOTICES.md)。
+公开案例是 Watson 等发表于 *Nature* 的《急性髓系白血病确诊前数年的演化动力学》。[来源与许可](THIRD_PARTY_NOTICES.md)
 
-**功能导航：** [逐图带读](#逐图带读) · [知识卡](#知识卡) · [全文论证链](#全文论证链) · [阅读工具](#阅读工具) · [三步开始](#三步开始)
+[逐图带读](#逐图带读) · [知识卡](#知识卡) · [研究流程与汇报](#研究流程与汇报) · [阅读工具](#阅读工具) · [三步开始](#三步开始)
 
 ## 逐图带读
 
@@ -44,15 +44,13 @@ npx -y skills add BerryIcey/paper-to-html --skill paper-to-html-v2.6 -a codex -g
 - **核对统计**：星号检验什么、参照是谁、P值或阈值及校正如何定义；来源没写清时标出缺口。
 - **走到判断**：用图上一个真实例子连接观察与作者结论，保留反例和限定。
 
-### 图 3a 实例：从箱线图读到结论
+### 图 3c 实例 · 克隆竞争
 
-这张图比较六类基因组区域的甲基化信号。左侧保留原图，右侧先交代图注、译文和比较对象，再解释坐标、颜色与 Cohen’s d，最后对照图中的观察说明结论能推到哪一步。
+左侧是克隆谱系与比例轨迹，右侧保留图注、译文和带读。看黑色群体适合度先后跨过哪些克隆的适合度，再看对应曲线怎样由升转降。组内切换面板时外层白框保持同一尺寸。
 
-[![图 3a 的原图固定在左侧，右侧逐段高亮图注、译文、比较对象、统计、图例、结果和结论边界](docs/images/live-figure-walkthrough.webp)](https://berryicey.github.io/paper-to-html/#results-figure-3)
+[![图 3c 的谱系和轨迹，与对应文字并排显示](docs/images/v27-figure-walkthrough.webp)](https://berryicey.github.io/paper-to-html/#fig3-c)
 
-想核对原图中的标注时，可以点开小图放大。
-
-![逐图带读与原图放大](docs/images/live-figure-zoom.webp)
+![点图放大原始谱系和曲线](docs/images/v27-figure-zoom.webp)
 
 ## 知识卡
 
@@ -68,20 +66,13 @@ npx -y skills add BerryIcey/paper-to-html --skill paper-to-html-v2.6 -a codex -g
 
 按当前论文和读者基础选择概念，不为凑词数堆基础词条；不同关键概念独立讲清，相关概念再建立联系。
 
-![知识卡查阅与返回](docs/images/live-concept-card.webp)
+![知识卡查阅与返回](docs/images/v27-concept-card.webp)
 
-## 全文论证链
+## 研究流程与汇报
 
-![论证：看清结果怎样接起来](docs/images/feature-argument-zh.svg)
+先交代研究负责人和本文要回答的问题，再用 Workflow 把材料、方法和关键证据连起来。读完 Results 后，可按研究总结、作者讨论与局限、汇报评议收束。
 
-```text
-研究问题 → 当前证据 → 仍有缺口 → 下一步为什么能回答
-               ↘ 并行验证、否定结果与尚未解决的分支
-```
-
-把图放回全文问题，而不是只把图标题排成目录。说明前一结果回答了什么、为什么仍不够、下一方法如何补充；研究顺序与因果关系分别判断。
-
-![全文论证链](docs/images/live-argument-chain.webp)
+[![AML 研究流程与图 1 原图入口](docs/images/v27-study-workflow.webp)](https://berryicey.github.io/paper-to-html/#study-workflow)
 
 ## 阅读工具
 
@@ -92,22 +83,22 @@ npx -y skills add BerryIcey/paper-to-html --skill paper-to-html-v2.6 -a codex -g
 
 ## 三步开始
 
-### 1 · 安装 v2.6
+### 1 · 安装 v2.7
 
-[**下载 paper-to-html-v2.6.zip**](https://github.com/BerryIcey/paper-to-html/releases/download/v2.6/paper-to-html-v2.6.zip) · [SHA-256校验](https://github.com/BerryIcey/paper-to-html/releases/download/v2.6/paper-to-html-v2.6.sha256)
+[**下载 paper-to-html-v2.7.zip**](https://github.com/BerryIcey/paper-to-html/releases/download/v2.7/paper-to-html-v2.7.zip) · [SHA-256 校验](https://github.com/BerryIcey/paper-to-html/releases/download/v2.7/paper-to-html-v2.7.sha256)
 
-解压后将完整 `paper-to-html-v2.6` 文件夹放进当前设备的 Codex Skill 目录，通常是 `~/.codex/skills/`。已有安装先在技能目录外备份，新开聊天确认技能可用。GitHub 更新不会自动替换本机安装。
+解压后将完整 `paper-to-html-v2.7` 文件夹放进当前设备的 Codex Skill 目录，通常是 `~/.codex/skills/`。已有安装先在技能目录外备份，新开聊天确认技能可用。
 
 ### 2 · 提供论文并调用
 
 ```text
-$paper-to-html-v2.6
+$paper-to-html-v2.7
 把这篇论文做成中文共读网页。
 完整翻译核心正文，按论证需要决定详讲、简讲和跨图比较。
-关键概念独立讲清，保留原图、作者结论和全文论证链。
+按组会汇报组织作者、背景、Workflow、结果、总结、讨论和评议。
 ```
 
-提供有权使用的PDF。基础版保留作者讨论与局限，不默认生成独立读者评议；贡献主体中的方法、算法或证明也属于核心。附图详解、复现细节和复习内容按需追加。
+提供有权使用的 PDF。默认保留作者讨论与局限，并加入基于证据的汇报评议。方法、算法或证明若是主要贡献，放在核心阅读部分。附图详解和复现细节按需追加。
 
 ### 3 · 打开网页阅读
 
@@ -115,7 +106,7 @@ $paper-to-html-v2.6
 
 ## 版本与使用范围
 
-**当前版本 v2.6**：[完整变更](docs/v2.6-changes.md) · [Skill 源文件](skills/paper-to-html-v2.6/SKILL.md) · [历史版本](docs/versions.md)
+**当前版本 v2.7** · [完整变更](docs/v2.7-changes.md) · [Skill 源文件](skills/paper-to-html-v2.7/SKILL.md) · [历史版本](docs/versions.md)
 
 - 当前重点为生物医学实验论文；仅在 Codex 测试，其他 Agent 尚未测试。
 - 默认只制作和维护一个桌面本地服务版，不另交付桌面离线 HTML 副本；手机／平板专项适配和验收按需另做。

@@ -5,13 +5,13 @@
 # paper-to-html
 
 An Agent Skill for guided reading of biology research papers.<br>
-For readers who revisit papers in depth, paper-to-html keeps AI figure walkthroughs, concept explanations and a guide to the paper’s argument alongside the original text.
+Paper-to-html keeps figure walkthroughs, concept explanations, and the study workflow alongside the original text for close reading and journal clubs.
 
-![Give a paper PDF to an agent such as Codex. It runs paper-to-html and creates a guide covering figures and statistics, concepts and methods, and the paper’s argument.](docs/images/overview-flow-en.svg)
+![Give a paper PDF to an agent such as Codex to create a guide with figure walkthroughs, concept cards, and the study workflow.](docs/images/overview-flow-en.svg)
 
 [![Open live preview](docs/images/live-preview-en.svg)](https://berryicey.github.io/paper-to-html/)
 
-**[Download v2.6](https://github.com/BerryIcey/paper-to-html/releases/download/v2.6/paper-to-html-v2.6.zip) · [Start](#start-in-three-steps) · [Release notes](docs/latest-changes.en.md)**
+**[Download v2.7](https://github.com/BerryIcey/paper-to-html/releases/download/v2.7/paper-to-html-v2.7.zip) · [Start](#start-in-three-steps) · [Release notes](docs/latest-changes.en.md)**
 
 </div>
 
@@ -20,16 +20,16 @@ For readers who revisit papers in depth, paper-to-html keeps AI figure walkthrou
 Run in your terminal:
 
 ```bash
-npx -y skills add BerryIcey/paper-to-html --skill paper-to-html-v2.6 -a codex -g -y
+npx -y skills add BerryIcey/paper-to-html --skill paper-to-html-v2.7 -a codex -g -y
 ```
 
-Invoke `$paper-to-html-v2.6`.
+Invoke `$paper-to-html-v2.7`.
 
-[![Switch figure panels with synchronized explanations](docs/images/live-figure-panels.webp)](https://berryicey.github.io/paper-to-html/)
+[![Switch figure panels with synchronized explanations](docs/images/v27-figure-panels.webp)](https://berryicey.github.io/paper-to-html/)
 
-Example: a Chinese guide to Mulet-Lazaro et al. (2024). [Attribution and license](THIRD_PARTY_NOTICES.md).
+A Chinese guide to Watson and colleagues’ *Nature* article on clonal evolution before AML. [Attribution and license](THIRD_PARTY_NOTICES.md)
 
-**Explore:** [Figures](#figure-walkthroughs) · [Concepts](#concept-cards) · [Argument](#the-full-argument) · [Reading tools](#reading-tools) · [Get started](#start-in-three-steps)
+[Figures](#figure-walkthroughs) · [Concepts](#concept-cards) · [Study workflow](#study-workflow-and-presentation) · [Reading tools](#reading-tools) · [Get started](#start-in-three-steps)
 
 ## Figure walkthroughs
 
@@ -44,15 +44,13 @@ The action summary, author findings and detailed walkthrough answer different qu
 - **Check the statistics:** what a star tests, its reference, P values or thresholds and corrections; missing definitions stay explicit.
 - **Follow the inference:** a real plotted example connects observations to author findings, including exceptions and limits.
 
-### Figure 3a example: from box plots to a conclusion
+### Figure 3c example · clonal competition
 
-The figure compares methylation signals across six types of genomic regions. The original stays visible on the left. The walkthrough on the right introduces the caption, translation and groups, explains the axes, colors and Cohen’s d, and shows what the observations support.
+Read the lineage and variant trajectories beside the caption, translation, and walkthrough. Follow when the black population fitness curve overtakes individual clone fitness and how the corresponding trajectories reverse. The frame keeps the same size while switching panels.
 
-[![Figure 3a stays fixed while highlights point out the caption, translation, comparison, statistics, legend, findings and limits](docs/images/live-figure-walkthrough.webp)](https://berryicey.github.io/paper-to-html/#results-figure-3)
+[![Figure 3c and its corresponding walkthrough](docs/images/v27-figure-walkthrough.webp)](https://berryicey.github.io/paper-to-html/#fig3-c)
 
-Open a panel to zoom in when you need to check the labels.
-
-![Figure reading and image zoom](docs/images/live-figure-zoom.webp)
+![Zoom in on the original lineage and trajectories](docs/images/v27-figure-zoom.webp)
 
 ## Concept cards
 
@@ -68,20 +66,13 @@ Open a panel to zoom in when you need to check the labels.
 
 Concepts follow the paper and reader baseline, rather than a fixed vocabulary quota. Distinct concepts receive self-contained explanations before relationships are introduced.
 
-![Concept lookup and return](docs/images/live-concept-card.webp)
+![Concept lookup and return](docs/images/v27-concept-card.webp)
 
-## The full argument
+## Study workflow and presentation
 
-![Argument: follow the reasoning](docs/images/feature-argument-en.svg)
+Start with the lead investigator and research question. The Workflow links study inputs and methods to the relevant evidence. The summary, authors’ discussion and limitations, and presenter’s commentary follow the Results.
 
-```text
-Question → evidence → remaining gap → why the next approach helps
-                ↘ parallel checks, negative results and open branches
-```
-
-Connect figures to the paper's questions rather than listing their titles. Explain what each result answers, what is still missing, and why the next method is informative. Research order alone does not establish causation.
-
-![Full-paper argument map](docs/images/live-argument-chain.webp)
+[![AML study workflow and original figure links](docs/images/v27-study-workflow.webp)](https://berryicey.github.io/paper-to-html/#study-workflow)
 
 ## Reading tools
 
@@ -92,22 +83,22 @@ Connect figures to the paper's questions rather than listing their titles. Expla
 
 ## Start in three steps
 
-### 1 · Install v2.6
+### 1 · Install v2.7
 
-[**Download paper-to-html-v2.6.zip**](https://github.com/BerryIcey/paper-to-html/releases/download/v2.6/paper-to-html-v2.6.zip) · [SHA-256](https://github.com/BerryIcey/paper-to-html/releases/download/v2.6/paper-to-html-v2.6.sha256)
+[**Download paper-to-html-v2.7.zip**](https://github.com/BerryIcey/paper-to-html/releases/download/v2.7/paper-to-html-v2.7.zip) · [SHA-256](https://github.com/BerryIcey/paper-to-html/releases/download/v2.7/paper-to-html-v2.7.sha256)
 
-Place the complete `paper-to-html-v2.6` folder in your configured Codex Skill directory, commonly `~/.codex/skills/`. Back up an existing installation outside discovery directories, then start a new chat to confirm discovery. Repository updates do not update installed copies automatically.
+Place the complete `paper-to-html-v2.7` folder in your configured Codex Skill directory, commonly `~/.codex/skills/`. Back up an existing installation outside discovery directories, then start a new chat to confirm discovery.
 
 ### 2 · Provide the paper
 
 ```text
-$paper-to-html-v2.6
+$paper-to-html-v2.7
 Create a Chinese HTML walkthrough of this paper.
 Translate core text and choose detailed, brief or shared explanations as needed.
-Explain key concepts, preserve figures and author findings, and connect the argument.
+Organize the guide for a journal club, including the workflow, Results, discussion, and presenter’s commentary.
 ```
 
-Use a PDF you are entitled to provide. The default preserves author discussion and limitations, without a separate reader critique. Methods, algorithms or proofs carrying the main contribution remain core. Supplementary walkthroughs and reproduction details are optional.
+Use a PDF you are entitled to provide. The default preserves the authors’ discussion and limitations and includes evidence-based presenter commentary. Methods, algorithms or proofs carrying the main contribution remain core. Supplementary walkthroughs and reproduction details are optional.
 
 ### 3 · Open and read
 
@@ -115,7 +106,7 @@ Start the paper's local service and open the delivered reading address in a desk
 
 ## Release and scope
 
-**Current release: v2.6.** [Full changes (Chinese)](docs/v2.6-changes.md) · [Skill source](skills/paper-to-html-v2.6/SKILL.md) · [Version history](docs/versions.en.md).
+**Current release v2.7** · [Full changes](docs/v2.7-changes.en.md) · [Skill source](skills/paper-to-html-v2.7/SKILL.md) · [Version history](docs/versions.en.md)
 
 - Current focus: biomedical experimental papers. Only Codex is tested; other agents remain untested.
 - Create and maintain one desktop reader served locally, without a separate desktop offline HTML copy. Phone/tablet adaptation and acceptance checks are optional.

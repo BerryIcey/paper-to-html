@@ -1,0 +1,4 @@
+interface:
+  display_name: "文献共读网页 v2.7"
+  short_description: "按组会汇报组织作者、背景、研究流程、逐图证据、总结、讨论与评议"
+  default_prompt: "使用 $paper-to-html-v2.7 制作中文共读网页，从作者团队、研究问题和流程讲起，保留逐图证据和原文译文，最后整理作者讨论、局限与汇报评议。"

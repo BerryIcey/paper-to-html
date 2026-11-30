@@ -1,3 +1,45 @@
-const path=require('node:path'),assert=require('node:assert/strict'),{pathToFileURL}=require('node:url');
-const {chromium}=require(process.env.PLAYWRIGHT_MODULE||'playwright');
-(async()=>{const browser=await chromium.launch(process.env.READER_BROWSER_EXECUTABLE?{headless:true,executablePath:process.env.READER_BROWSER_EXECUTABLE}:{headless:true});try{for(const en of [false,true]){const p=await browser.newPage({viewport:{width:1280,height:900}});const errors=[];p.on('pageerror',e=>errors.push(e.message));await p.goto(pathToFileURL(path.resolve(__dirname,'../demo',en?'en/paper-reading.html':'paper-reading.html')).href);const image=p.locator('[data-reader-panel]:not([hidden]) [data-reader-zoom]').first();await image.focus();await p.keyboard.press('Enter');assert.equal(await p.locator('#reader-zoom').evaluate(e=>e.open),false,'Enter must not open preview');await image.click();assert.equal(await p.locator('#reader-zoom').evaluate(e=>e.open),true,'Click must open preview');await p.keyboard.press('Escape');assert.equal(await image.evaluate(e=>e===document.activeElement),true,'Preview must restore focus');const tabs=p.locator('[data-reader-tab]');await tabs.first().focus();await p.keyboard.press('ArrowRight');assert.equal(await tabs.nth(1).getAttribute('aria-selected'),'true','Arrow key must switch demo panel');assert.equal(await p.locator('.reader-legend-grid span').count(),1,'Only the one category used in the synthetic demo should appear');await p.setViewportSize({width:390,height:844});assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth>innerWidth+1),false);assert.deepEqual(errors,[]);await p.close()}console.log('PASS both current demos: Enter inactive, click preview/focus, arrow tabs, used-only legend and narrow layout.')}finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
+const path = require('node:path');
+const assert = require('node:assert/strict');
+const { pathToFileURL } = require('node:url');
+const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
+
+async function checkDemo(browser, relativePath) {
+  const page = await browser.newPage({viewport:{width:1280,height:900}});
+  const errors = [];
+  page.on('pageerror', error => errors.push(error.message));
+  try {
+    await page.goto(pathToFileURL(path.resolve(__dirname, '../demo', relativePath)).href);
+    const image = page.locator('[data-reader-panel]:not([hidden]) [data-reader-zoom]').first();
+    const preview = page.locator('#reader-zoom');
+    await image.press('Enter');
+    assert.ok(await preview.evaluate(dialog => dialog.open), 'Enter opens the preview');
+    await page.keyboard.press('Escape');
+    await image.click();
+    assert.ok(await preview.evaluate(dialog => dialog.open), 'Click opens the preview');
+    await page.keyboard.press('Escape');
+    assert.ok(await image.evaluate(element => element === document.activeElement), 'Preview restores focus');
+
+    const tabs = page.locator('[data-reader-tab]');
+    await tabs.first().press('ArrowRight');
+    assert.equal(await tabs.nth(1).getAttribute('aria-selected'), 'true', 'Arrow key switches the demo panel');
+    assert.equal(await page.locator('.reader-legend-grid span').count(), 1, 'Show the single category used by the synthetic demo');
+    await page.setViewportSize({width:390,height:844});
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth + 1), false);
+    assert.deepEqual(errors, []);
+  } finally {
+    await page.close();
+  }
+}
+
+(async () => {
+  const browser = await chromium.launch({
+    headless:true, executablePath:process.env.READER_BROWSER_EXECUTABLE || undefined,
+  });
+  try {
+    await checkDemo(browser, 'paper-reading.html');
+    await checkDemo(browser, 'en/paper-reading.html');
+    console.log('PASS both demos: keyboard and click preview, focus return, arrow tabs, legend, and narrow layout.');
+  } finally {
+    await browser.close();
+  }
+})().catch(error => { console.error(error);process.exitCode=1; });

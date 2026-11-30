@@ -2,12 +2,14 @@
 
 The public case in `site/` adapts:
 
-Mulet-Lazaro, R., van Herk, S., Nuetzel, M. et al. **Epigenetic alterations affecting hematopoietic regulatory networks as drivers of mixed myeloid/lymphoid leukemia.** Nature Communications **15**, 5693 (2024). [DOI: 10.1038/s41467-024-49811-y](https://doi.org/10.1038/s41467-024-49811-y).
+Watson, C. J., Poon, G. Y. P., MacGregor, H. A. J. et al. **Evolutionary dynamics in the years preceding acute myeloid leukaemia.** *Nature* (2026). [DOI 10.1038/s41586-026-11269-x](https://doi.org/10.1038/s41586-026-11269-x).
 
-© The Author(s) 2024. Original article text and figures are provided under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/), subject to the article's third-party credit-line exceptions. The article's license and main-figure captions were checked; no separate reuse restriction was identified in those main-figure captions.
+© The Author(s) 2026. Nature provides the article under [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/). The public guide uses the five original main figures and their panel crops. The article’s third-party credit-line exceptions apply. See the publisher’s [rights and permissions](https://www.nature.com/articles/s41586-026-11269-x#rightslink).
 
-Changes: Chinese translation, teaching explanations, concept cards, argument organization, panel crops and interactive presentation. Image assets are externalized without reencoding. The embedded PDF is replaced with a publisher link. The public-only copy disables project note submission and omits local-service links. Author endorsement is not implied.
+Adaptations include Chinese translation, figure walkthroughs, concept cards, the study workflow, and publication of individual figure crops as interactive panels. The public guide links to the publisher’s article. The lab portrait is outside the article’s source material and is omitted from this public edition.
 
-原论文图文许可独立于本仓库通用代码的 MIT 许可。本案例直接复用已有共读成品，未复制私人笔记、附件或项目队列。译文及讲解为项目改编，解释仍需对原论文核查；不宣称所有内容经过新一轮全文科学验收。
+论文图文按其原许可使用，本仓库通用代码仍按 MIT 许可提供。公开版随手记只在访客浏览器保存草稿。
 
 `site/attribution.json` records the selected source snapshot hash, public HTML hash and image hashes. Only `site/` is deployed, not the full repository or local paper project.
+
+The previous Mulet-Lazaro et al. example and its credits are available in [v2.6](https://github.com/BerryIcey/paper-to-html/blob/v2.6/THIRD_PARTY_NOTICES.md).

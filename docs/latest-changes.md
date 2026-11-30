@@ -1,5 +1,5 @@
-# 最新版 · v2.6
+# 最新版 · v2.7
 
-按证据任务组合简洁读图讲解，逐项选择解释深度；保留图注、概述与作者判断，增加定稿到HTML的内容保真校验。
+按组会组织作者、背景、研究流程、结果与评议。图文按信息密度排版，装配和发布校验署名、章节及读图结构。
 
-[完整更新报告](v2.6-changes.md) · [下载v2.6](https://github.com/BerryIcey/paper-to-html/releases/tag/v2.6)
+[完整更新报告](v2.7-changes.md) · [下载 v2.7](https://github.com/BerryIcey/paper-to-html/releases/tag/v2.7)
