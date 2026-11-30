@@ -25,7 +25,7 @@ npx -y skills add BerryIcey/paper-to-html --skill paper-to-html-v2.7 -a codex -g
 
 Invoke `$paper-to-html-v2.7`.
 
-[![Switch figure panels with synchronized explanations](docs/images/v27-figure-panels.webp)](https://berryicey.github.io/paper-to-html/)
+[![Switch Figure 3 panels with synchronized explanations](docs/images/v27-motion-figure-panels.webp)](https://berryicey.github.io/paper-to-html/)
 
 A Chinese guide to Watson and colleagues’ *Nature* article on clonal evolution before AML. [Attribution and license](THIRD_PARTY_NOTICES.md)
 
@@ -48,9 +48,9 @@ The action summary, author findings and detailed walkthrough answer different qu
 
 Read the lineage and variant trajectories beside the caption, translation, and walkthrough. Follow when the black population fitness curve overtakes individual clone fitness and how the corresponding trajectories reverse. The frame keeps the same size while switching panels.
 
-[![Figure 3c and its corresponding walkthrough](docs/images/v27-figure-walkthrough.webp)](https://berryicey.github.io/paper-to-html/#fig3-c)
+[![Scroll the Figure 3c walkthrough beside the original](docs/images/v27-motion-figure-walkthrough.webp)](https://berryicey.github.io/paper-to-html/#fig3-c)
 
-![Zoom in on the original lineage and trajectories](docs/images/v27-figure-zoom.webp)
+![Open, zoom, and pan the original lineage and trajectories](docs/images/v27-motion-figure-zoom.webp)
 
 ## Concept cards
 
@@ -66,13 +66,13 @@ Read the lineage and variant trajectories beside the caption, translation, and w
 
 Concepts follow the paper and reader baseline, rather than a fixed vocabulary quota. Distinct concepts receive self-contained explanations before relationships are introduced.
 
-![Concept lookup and return](docs/images/v27-concept-card.webp)
+![Open the IDH2 R140Q concept card and return to the same panel](docs/images/v27-motion-concept-card.webp)
 
 ## Study workflow and presentation
 
 Start with the lead investigator and research question. The Workflow links study inputs and methods to the relevant evidence. The summary, authors’ discussion and limitations, and presenter’s commentary follow the Results.
 
-[![AML study workflow and original figure links](docs/images/v27-study-workflow.webp)](https://berryicey.github.io/paper-to-html/#study-workflow)
+[![Jump from the AML workflow to the sequencing method in Figure 1b](docs/images/v27-motion-study-workflow.webp)](https://berryicey.github.io/paper-to-html/#study-workflow)
 
 ## Reading tools
 

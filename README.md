@@ -25,7 +25,7 @@ npx -y skills add BerryIcey/paper-to-html --skill paper-to-html-v2.7 -a codex -g
 
 使用 `$paper-to-html-v2.7` 调用。
 
-[![真实论文共读：切换小图时原图与译读同步更新](docs/images/v27-figure-panels.webp)](https://berryicey.github.io/paper-to-html/)
+[![切换图 3 小图时原图和讲解同步更新](docs/images/v27-motion-figure-panels.webp)](https://berryicey.github.io/paper-to-html/)
 
 公开案例是 Watson 等发表于 *Nature* 的《急性髓系白血病确诊前数年的演化动力学》。[来源与许可](THIRD_PARTY_NOTICES.md)
 
@@ -48,9 +48,9 @@ npx -y skills add BerryIcey/paper-to-html --skill paper-to-html-v2.7 -a codex -g
 
 左侧是克隆谱系与比例轨迹，右侧保留图注、译文和带读。看黑色群体适合度先后跨过哪些克隆的适合度，再看对应曲线怎样由升转降。组内切换面板时外层白框保持同一尺寸。
 
-[![图 3c 的谱系和轨迹，与对应文字并排显示](docs/images/v27-figure-walkthrough.webp)](https://berryicey.github.io/paper-to-html/#fig3-c)
+[![图 3c 固定在左侧，右侧滚动查看图注和讲解](docs/images/v27-motion-figure-walkthrough.webp)](https://berryicey.github.io/paper-to-html/#fig3-c)
 
-![点图放大原始谱系和曲线](docs/images/v27-figure-zoom.webp)
+![点图打开预览，放大和平移原始谱系和曲线](docs/images/v27-motion-figure-zoom.webp)
 
 ## 知识卡
 
@@ -66,13 +66,13 @@ npx -y skills add BerryIcey/paper-to-html --skill paper-to-html-v2.7 -a codex -g
 
 按当前论文和读者基础选择概念，不为凑词数堆基础词条；不同关键概念独立讲清，相关概念再建立联系。
 
-![知识卡查阅与返回](docs/images/v27-concept-card.webp)
+![点击 IDH2 R140Q 术语查看知识卡，再返回同一小图](docs/images/v27-motion-concept-card.webp)
 
 ## 研究流程与汇报
 
 先交代研究负责人和本文要回答的问题，再用 Workflow 把材料、方法和关键证据连起来。读完 Results 后，可按研究总结、作者讨论与局限、汇报评议收束。
 
-[![AML 研究流程与图 1 原图入口](docs/images/v27-study-workflow.webp)](https://berryicey.github.io/paper-to-html/#study-workflow)
+[![从 AML 研究流程跳到测序方法对应的图 1b](docs/images/v27-motion-study-workflow.webp)](https://berryicey.github.io/paper-to-html/#study-workflow)
 
 ## 阅读工具
 
