@@ -13,6 +13,8 @@ Paper-to-html keeps figure walkthroughs, concept explanations, and the study wor
 
 **[Download v2.7](https://github.com/BerryIcey/paper-to-html/releases/download/v2.7/paper-to-html-v2.7.zip) · [Start](#start-in-three-steps) · [Release notes](docs/latest-changes.en.md)**
 
+[2.7 Remake](https://github.com/BerryIcey/paper-to-html/releases/tag/v2.7-remake) · [Comparison with the original (Chinese)](docs/v2.7-remake.md)
+
 </div>
 
 ## Install with one command

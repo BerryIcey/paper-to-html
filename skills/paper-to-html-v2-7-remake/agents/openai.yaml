@@ -1,0 +1,4 @@
+interface:
+  display_name: "论文共读网页 2.7 重制版"
+  short_description: "从论文生成蓝白组会共读页，保留原文译文、图文和研究证据"
+  default_prompt: "使用 $paper-to-html-v2-7-remake 把这篇论文做成可精读、可用于组会的中文共读网页。"

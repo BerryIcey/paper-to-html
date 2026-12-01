@@ -6,3 +6,5 @@ demo/en/*.html text eol=lf
 # Keep the source tree byte-identical to the audited v2.7 archive.
 skills/paper-to-html-v2.7/** -text
 packages/paper-to-html-v2.7.sha256 -text
+skills/paper-to-html-v2-7-remake/** text eol=lf
+packages/paper-to-html-v2-7-remake.sha256 text eol=lf
