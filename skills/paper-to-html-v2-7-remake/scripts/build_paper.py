@@ -169,7 +169,8 @@ class Reader:
         active = key == "overview"
         tab = (f'<button id="{pid}-tab" data-reader-tab="{key}" role="tab" aria-selected="{str(active).lower()}" '
                f'aria-controls="{pid}">{"整图" if active else text(item["key"], pid)}</button>')
-        attrs = f' data-reader-teaching-mode="{escape(item.get("mode", "detailed"))}"'
+        mode = item.get("mode", "detailed")
+        attrs = f' data-reader-teaching-mode="{escape(mode)}"'
         for name, attr in (("layout", "panel-layout"), ("reason", "teaching-reason"), ("shared_target", "teaching-target")):
             if item.get(name):
                 attrs += f' data-reader-{attr}="{text(item[name], pid)}"'
@@ -186,6 +187,9 @@ class Reader:
                          f'<h4>{label}</h4>{paragraphs(val if isinstance(val, list) else [val], pid + "-" + role + "-p")}</div>')
         self.figure_data[pid] = item["data"]
         guide = render_teaching({"blocks": item["guide"]}, pid + "-teaching")
+        if mode == "shared":
+            target = identifier(item["shared_target"])
+            guide += f'<p><a href="#{target}" data-reader-return>查阅合讲</a></p>'
         panel = (f'<div class="reader-panel" id="{pid}" data-reader-panel="{key}" role="tabpanel" '
                  f'aria-labelledby="{pid}-tab"{attrs}{"" if active else " hidden"}>'
                  f'<div class="reader-image">{self.image(item["image"], item["alt"], zoom=True)}</div>'

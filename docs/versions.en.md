@@ -2,7 +2,7 @@
 
 | Version | Status | What it contains |
 |---|---|---|
-| **v2.7 Remake** | Parallel edition | [Download](https://github.com/BerryIcey/paper-to-html/releases/tag/v2.7-remake) · [Comparison (Chinese)](v2.7-remake.md) |
+| **v2.7 Remake** | Parallel edition | [Download](https://github.com/BerryIcey/paper-to-html/releases/tag/v2.7-remake.1) · [Comparison (Chinese)](v2.7-remake.md) |
 | **v2.7** | **Recommended** | [Download](https://github.com/BerryIcey/paper-to-html/releases/tag/v2.7) · [Report](v2.7-changes.en.md) |
 | v2.6 | Rollback | [Download](https://github.com/BerryIcey/paper-to-html/releases/tag/v2.6) · [Report](v2.6-changes.en.md) |
 | v2.5.1 | Rollback / 保留回滚 | [Download](https://github.com/BerryIcey/paper-to-html/releases/tag/v2.5.1) · [Report](v2.5.1-changes.md) |

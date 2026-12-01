@@ -7,10 +7,27 @@ const store={get:(k,d)=>{try{return JSON.parse(localStorage.getItem(namespace+':
 const stack=[],back=$('#reader-return');
 function select(f,key){$$('[data-reader-tab]',f).forEach(b=>{const active=b.dataset.readerTab===key;b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1});$$('[data-reader-panel]',f).forEach(p=>{p.hidden=p.dataset.readerPanel!==key;p.tabIndex=0});f.dataset.activePanel=key;}
 $$('[data-reader-figure]').forEach(f=>{const tabs=$$('[data-reader-tab]',f);if(!tabs.length)return;tabs.forEach((b,i)=>{b.onclick=()=>select(f,b.dataset.readerTab);b.onkeydown=e=>{if(!['ArrowLeft','ArrowRight'].includes(e.key))return;e.preventDefault();const n=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];n.click();n.focus()}});select(f,tabs[0].dataset.readerTab)});
-function snapshot(){return {x:scrollX,y:scrollY,figures:$$('[data-reader-figure]').map(f=>({id:f.id,panel:f.dataset.activePanel,scrolls:$$('.reader-text',f).map(t=>({id:t.id,y:t.scrollTop}))}))}}
+function snapshot(){
+  const figures=$$('[data-reader-figure]').map(figure=>({
+    figure,
+    panel:figure.dataset.activePanel,
+    scrolls:$$('.reader-text',figure).map(text=>({text,y:text.scrollTop})),
+  }));
+  return {x:scrollX,y:scrollY,figures};
+}
 function jump(el,remember){if(remember){stack.push(snapshot());back.hidden=false}else{stack.length=0;back.hidden=true};const card=el.closest('[data-reader-card]');let node=el;if(card?.tagName==='DETAILS')card.open=true;else if(el.tagName==='DETAILS')el.open=true;const proof=el.closest('details.report-source');if(proof)proof.open=true;const panel=el.closest('[data-reader-panel]');if(panel)select(panel.closest('[data-reader-figure]'),panel.dataset.readerPanel);requestAnimationFrame(()=>{if(card===el&&el.getBoundingClientRect().height>innerHeight*.8)node=el.querySelector('summary,h3,h4')||el;node.scrollIntoView({block:card===el?'center':'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})})}
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a)return;let id;try{id=decodeURIComponent(a.hash.slice(1))}catch{return}const el=document.getElementById(id);if(!el)return;e.preventDefault();jump(el,!a.closest('#reader-nav')&&(!!el.closest('[data-reader-card]')||a.hasAttribute('data-reader-return')))});
-back.onclick=()=>{const s=stack.pop();if(!s)return;s.figures.forEach(v=>{const f=document.getElementById(v.id);if(f){select(f,v.panel);v.scrolls.forEach(t=>{const el=document.getElementById(t.id);if(el)el.scrollTop=t.y})}});window.scrollTo(s.x,s.y);back.hidden=!stack.length};
+back.onclick=()=>{
+  const previous=stack.pop();
+  if(!previous)return;
+  for(const {figure,panel,scrolls} of previous.figures){
+    if(!figure.isConnected)continue;
+    if(panel!==undefined)select(figure,panel);
+    for(const {text,y} of scrolls)text.scrollTop=y;
+  }
+  window.scrollTo(previous.x,previous.y);
+  back.hidden=!stack.length;
+};
 $$('[data-reader-card-group]').forEach(group=>{const heading=group.querySelector('h2,h3');let bar=group.querySelector('.reader-card-heading');if(!bar){bar=document.createElement('div');bar.className='reader-card-heading';if(heading){heading.before(bar);bar.append(heading)}else group.prepend(bar)}group.querySelectorAll('.reader-card-controls,[data-reader-cards-action]').forEach(e=>e.remove());const button=document.createElement('button');button.dataset.readerCardsToggle='';bar.append(button);const cards=()=>$$('details[data-reader-card]',group);function sync(){const all=cards().length>0&&cards().every(c=>c.open);button.textContent=all?'一键收起':'一键展开';button.setAttribute('aria-expanded',String(all))}button.onclick=()=>{const open=!cards().every(c=>c.open);cards().forEach(c=>c.open=open);sync()};cards().forEach(c=>c.addEventListener('toggle',sync));sync()});
 const pen=$('#reader-pen'),penTools=$('#reader-pen-tools'),legend=$('#reader-legend'),legendToggle=$('#reader-legend-toggle');let enabled=false;
 // A flex sidebar reserves a footer; expanding upward never displaces its toggles.

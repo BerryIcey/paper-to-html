@@ -13,7 +13,7 @@
 
 **[下载 v2.7](https://github.com/BerryIcey/paper-to-html/releases/download/v2.7/paper-to-html-v2.7.zip)　·　[开始使用](#三步开始)　·　[更新说明](docs/latest-changes.md)**
 
-[2.7 重制版](https://github.com/BerryIcey/paper-to-html/releases/tag/v2.7-remake) · [与原版对照](docs/v2.7-remake.md)
+[2.7 重制版](https://github.com/BerryIcey/paper-to-html/releases/tag/v2.7-remake.1) · [与原版对照](docs/v2.7-remake.md)
 
 </div>
 

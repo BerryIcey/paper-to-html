@@ -32,7 +32,10 @@ class BuildPaperTest(unittest.TestCase):
                 "workflow": [{"title": "统计", "detail": "比较两组", "target": "fig1-a"}],
                 "results": [{"id": "result-1", "title": "First result", "original": ["A paragraph."],
                              "translation": ["一段翻译。"], "figure": "fig1"},
-                            {"id": "fig1", "title": "图 1", "panels": [panel, {**panel, "key": "A", "layout": "stacked"}]}],
+                            {"id": "fig1", "title": "图 1", "panels": [
+                                panel, {**panel, "key": "A", "layout": "stacked", "mode": "shared",
+                                        "reason": "共同的比较尺度见整图", "shared_target": "fig1-overview"},
+                            ]}],
                 "summary": ["小结"], "discussion": ["作者解释"], "comment": ["汇报评议"],
             }
             source = root / "paper.json"
@@ -43,7 +46,8 @@ class BuildPaperTest(unittest.TestCase):
             draft = (workspace / "paper-reading-working.html").read_text("utf8")
             for snippet in ("<title>Fish &amp; chips</title>", "A. First, B. Last</p>",
                             'aria-controls="fig1-a">A</button>', 'data-reader-panel-layout="stacked"',
-                            'data-reader-fixed-panels', 'href="#fig1-a"', 'A组多 2 个单位', 'fig1-a-data-source'):
+                            'data-reader-fixed-panels', 'href="#fig1-a"', 'A组多 2 个单位', 'fig1-a-data-source',
+                            '<a href="#fig1-overview" data-reader-return>查阅合讲</a>'):
                 self.assertIn(snippet, draft)
             self.assertEqual(len(json.loads((workspace / "teaching-baseline.json").read_text("utf8"))["units"]), 2)
 

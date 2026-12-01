@@ -33,7 +33,9 @@ jobs:
       - name: Keyboard and component regression
         env:
           PLAYWRIGHT_MODULE: ${{ runner.temp }}/paper-browser/node_modules/playwright
-        run: node skills/paper-to-html-v2.7/scripts/test_reader_accessibility.cjs
+        run: |
+          node skills/paper-to-html-v2.7/scripts/test_reader_accessibility.cjs
+          node skills/paper-to-html-v2-7-remake/scripts/test_reader_accessibility.cjs
       - name: Approved teaching content and navigation regression
         env:
           PLAYWRIGHT_MODULE: ${{ runner.temp }}/paper-browser/node_modules/playwright

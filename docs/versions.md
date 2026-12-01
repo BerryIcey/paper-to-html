@@ -2,7 +2,7 @@
 
 | 版本 | 状态 | 内容与入口 |
 |---|---|---|
-| **v2.7 重制版** | 独立对照版 | [下载](https://github.com/BerryIcey/paper-to-html/releases/tag/v2.7-remake) · [与原 2.7 对照](v2.7-remake.md) |
+| **v2.7 重制版** | 独立对照版 | [下载](https://github.com/BerryIcey/paper-to-html/releases/tag/v2.7-remake.1) · [与原 2.7 对照](v2.7-remake.md) |
 | **v2.7** | **最新推荐** | [下载](https://github.com/BerryIcey/paper-to-html/releases/tag/v2.7) · [更新报告](v2.7-changes.md) |
 | v2.6 | 保留回滚 | [下载](https://github.com/BerryIcey/paper-to-html/releases/tag/v2.6) · [更新报告](v2.6-changes.md) |
 | v2.5.1 | Rollback / 保留回滚 | [Download](https://github.com/BerryIcey/paper-to-html/releases/tag/v2.5.1) · [Report](v2.5.1-changes.md) |
